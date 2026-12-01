@@ -425,7 +425,9 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
   });
   listen(viewApply, 'click', () => act(saveView));
   listen(viewReset, 'click', () => act(() => {
-    controller.setViewPrompt(selectedView, null); viewDirty = false;
+    // History can serialize synchronously while the reset is being committed.
+    viewDirty = false;
+    controller.setViewPrompt(selectedView, null);
   }));
   viewEditor.append(viewSummary, viewPicker, viewInput, viewHelp, viewApply, viewReset);
   viewPreview.append(viewPreviewSummary, viewPreviewText); promptsPanel.append(viewEditor, viewPreview);
@@ -710,7 +712,9 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
     footer.textContent = activeTab === 'parts' && !natural ? t.partGuide : activeTab === 'style' ? t.styleHint : t.caveat;
     const hasExtras = p?.reference_plan?.some(item => item.source.startsWith('reference_image_'));
     const referenceLabels = language === 'ja' ? {character_image: '人物', layout_image: '配置', reference_image_1: '追加参照1', reference_image_2: '追加参照2', reference_image_3: '追加参照3'} : {character_image: 'character', layout_image: 'layout', reference_image_1: 'extra reference 1', reference_image_2: 'extra reference 2', reference_image_3: 'extra reference 3'};
-    const numbering = hasExtras ? p.reference_plan.map(item => `Picture ${item.picture_number}: ${referenceLabels[item.source]}`).join(' / ') : useLayoutImage() ? t.layoutReference : t.characterOnly;
+    const numbering = hasExtras
+      ? p.reference_plan.map(item => `Picture ${item.picture_number}: ${referenceLabels[item.source]}`).join(' / ') + ' · ' + t.numberingProvisional
+      : useLayoutImage() ? t.layoutReference : t.characterOnly;
     generatedSummary.textContent = `${t.generatedPrompt} · ${numbering}${readStyle() === 'none' ? '' : ` · ${t.style}：${t[`style_${readStyle()}`] ?? readStyle()}`}`;
     generatedText.textContent = current && outputAware && readBatchOut() && p?.batch_plan?.enabled ? p.batch_plan.items.map(item => `${item.index}. ${t[item.view_id]} (${item.width} × ${item.height})\n${item.prompt}`).join('\n\n') : current && typeof p?.prompt === 'string' ? p.prompt : controller.pending ? t.pending : t.unavailable;
     summary.textContent = t.editJSON; rawHint.textContent = t.rawHint; apply.textContent = t.apply;

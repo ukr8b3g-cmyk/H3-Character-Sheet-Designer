@@ -33,7 +33,14 @@ def apply_expression_sheet(result, style):
             lines.append(f"Use the six pale areas in {ref['tag']} for portrait placement.")
         elif ref['role'] == 'same_character':
             lines.append(f"{ref['tag']} supplements compatible details of the character in <Picture 1>.")
-    lines.extend(f"Use {ref['tag']} for {ROLE_NAMES[ref['role']]}." for ref in policy)
+    tags_by_role = {}
+    for ref in policy:
+        role = ref['role']
+        tags_by_role.setdefault(role, []).append(ref['tag'])
+        lines.append(f"Use {ref['tag']} for {ROLE_NAMES[role]}.")
+    for role, tags in tags_by_role.items():
+        if len(tags) > 1:
+            lines.append(f"If these references disagree, prefer {tags[-1]} for {ROLE_NAMES[role]}.")
     lines.extend(unused_reference_instructions(refs, policy).values())
     records = []
     defaults = {}

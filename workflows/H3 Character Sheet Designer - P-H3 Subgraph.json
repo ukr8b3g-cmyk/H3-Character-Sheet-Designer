@@ -481,7 +481,7 @@
           "links": []
         }
       ],
-      "title": "Upsampled prompt",
+      "title": "Text preview only (sheet uses Designer prompt)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",

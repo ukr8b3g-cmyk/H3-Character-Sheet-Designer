@@ -60,6 +60,22 @@ class MiniMaxImageTests(unittest.TestCase):
                     del saved['expression_sheet']
                     self.assertEqual(run(saved)['prompt'], run(normal)['prompt'])
 
+    def test_expression_priority_uses_last_present_reference_of_the_same_visible_role(self):
+        roles = dict(reference_image_1='face', reference_image_2='footwear', reference_image_3='face')
+        raw = json.dumps({**DEFAULT_STATE, 'expression_sheet': True, 'reference_roles': roles})
+        for compiler in (compile_minimax_image_state, compile_reference_v13_state):
+            for guide in (False, True):
+                with self.subTest(compiler=compiler.__name__, guide=guide):
+                    presence = dict(reference_image_1=True, reference_image_3=True)
+                    def prompt():
+                        return compiler(raw, use_layout_image=guide, reference_presence=presence)['prompt']
+                    winner = 4 if guide else 3
+                    self.assertIn(f'prefer <Picture {winner}> for facial appearance', prompt())
+                    presence['reference_image_1'] = False
+                    presence['reference_image_2'] = True
+                    self.assertNotIn('prefer <Picture', prompt())
+                    self.assertIn('Ignore it for appearance changes.', prompt())
+
     def test_expression_sheet_keeps_saved_views_and_matches_head_six_dimensions(self):
         state = {**DEFAULT_STATE, 'views': list(PRESETS['detail']),
                  'clothing_type': 'short_skirt', 'view_prompts': {'face_front': 'Custom angle.'}}

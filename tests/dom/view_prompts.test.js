@@ -109,6 +109,20 @@ domTest(`${nodeType} editor flushes, reloads, resets and retains reference switc
   h.resolve(); await tick();
   const picker = panel.querySelector('.h3-prompt-picker');
   const pick = view => picker.querySelector('input[value="' + view + '"]').closest('label').click();
+  // ComfyUI captures the graph synchronously at the end of an edit.
+  const snapshots = [];
+  h.app.canvas = {emitBeforeChange() {}, emitAfterChange() { snapshots.push(item.serialize().widgets_values[0]); }};
+  input.value = 'Discard this draft'; input.dispatchEvent(new Event('input', {bubbles:true}));
+  panel.querySelectorAll('button')[1].click();
+  assert.equal(snapshots.length, 1);
+  const resetState = snapshots[0];
+  assert.equal(JSON.parse(resetState).view_prompts?.face_front, undefined);
+  const beforeReset = h.transactions.at(-2).raw;
+  assert.equal(beforeReset, saved);
+  original.value = resetState; item.onConfigure(); h.resolve(); await tick();
+  assert.equal(input.value, 'Native H3 face_front');
+  original.value = beforeReset; item.onConfigure(); h.resolve(); await tick();
+  assert.equal(input.value, 'H3 custom portrait');
   pick('clothing_back');
   input.value = ''; input.dispatchEvent(new Event('input', {bubbles:true}));
   panel.querySelector('button').click();

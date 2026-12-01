@@ -120,7 +120,11 @@ export function installDesigner(node, app, api) {
   const readStyle = () => styleWidget?.value ?? 'none';
   const readReferencePresence = () => Object.fromEntries(['reference_image_1', 'reference_image_2', 'reference_image_3'].map(name => {
     const index = node.inputs?.findIndex(input => input.name === name) ?? -1;
-    return [name, index >= 0 && (typeof node.isInputConnected === 'function' ? node.isInputConnected(index) : node.inputs[index].link != null)];
+    const connected = index >= 0 && (typeof node.isInputConnected === 'function' ? node.isInputConnected(index) : node.inputs[index].link != null);
+    const source = connected ? node.getInputNode?.(index) : null;
+    // A bypassed native LoadImage has no IMAGE input to pass through.
+    const bypassedLoader = source?.mode === 4 && (source.comfyClass ?? source.type) === 'LoadImage';
+    return [name, connected && !bypassedLoader];
   }));
   let observedLayoutImage = useLayoutImage(), observedStyle = readStyle(), observedPresence = JSON.stringify(readReferencePresence());
   const Controller = Reference13Controller;

@@ -122,6 +122,29 @@ domTest('remove then re-add the same node reinstalls one UI and a working serial
   assert.equal(original.value, saved); assert.equal(fresh.ui.root.querySelector('[data-reference-role="reference_image_3"]').value, 'hands');
   draftHeight(fresh, '1344'); assert.equal(parseReference13State(item.serialize().widgets_values[0]).size.body_height, 1344);
 });
+domTest('Picture preview excludes a direct bypassed LoadImage and labels estimated references', async t => {
+  const h = setup(); t.after(h.cleanup);
+  const {item, record} = h.node('H3CharacterSheetDesignerReferenceV13');
+  const sources = [{type: 'LoadImage', mode: 4}, {type: 'ImageScale', mode: 4}, {type: 'LoadImage', mode: 0}];
+  item.getInputNode = index => sources[index];
+  item.inputs.forEach((input, index) => { input.link = 100 + index; });
+  record.sync();
+  const req = h.requests.at(-1);
+  assert.deepEqual(JSON.parse(req.options.body).reference_presence,
+    {reference_image_1: false, reference_image_2: true, reference_image_3: true});
+  const layout = {canvas: [320, 320], feet_y: null, panels: record.controller.state.views.map(id => ({id, rect: [0, 0, 1, 1]}))};
+  req.resolve({ok: true, json: async () => ({width: 320, height: 320, layout, semantic_layout: layout,
+    reference_plan: [{source: 'character_image', picture_number: 1}, {source: 'reference_image_2', picture_number: 2},
+      {source: 'reference_image_3', picture_number: 3}]})});
+  await tick();
+  const summary = record.ui.root.querySelector('.h3-generated-prompt summary');
+  assert.match(summary.textContent, /actual images are resolved at execution/);
+  h.locale('ja');
+  assert.match(summary.textContent, /実行時に確定/);
+  sources[0].mode = 0;
+  record.sync();
+  assert.equal(JSON.parse(h.requests.at(-1).options.body).reference_presence.reference_image_1, true);
+});
 domTest('late Reference13 response cannot replace the current three-role preview', async t => {
   const h = setup(); t.after(h.cleanup); const {record} = h.node(); const old = h.requests.length - 1;
   choose(record.ui.root.querySelector('[data-reference-role="reference_image_3"]'), 'head');
