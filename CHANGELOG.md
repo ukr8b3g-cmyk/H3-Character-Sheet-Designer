@@ -1,3 +1,7 @@
+# v1.5.5
+
+Use the selected screen direction consistently in profile and three-quarter prompts, layout data, and view help.
+
 # v1.5.4
 
 Add a six-expression sheet to MiniMax H3 Image and P-H3. Both nodes support editing and resetting each portrait prompt in a three-column, two-row picker. The six defaults end in `expression.`. The workflow installation notes link to this package.

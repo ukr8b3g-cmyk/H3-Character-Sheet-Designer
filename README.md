@@ -1,7 +1,7 @@
 # H3 Character Sheet Designer
 <img width="1288" height="864" alt="{ADFF3198-407B-4693-A454-F8ED0E0A625F}" src="https://github.com/user-attachments/assets/8478a706-620c-42e2-a13b-068fe601f0b3" />
 
-[日本語](#日本語) · **Package v1.5.4**
+[日本語](#日本語) · [Package v1.5.5](https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/releases/tag/v1.5.5) · [Previous version v1.5.4](https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/releases/tag/v1.5.4)
 
 Create character reference sheets with native MiniMax H3 image-reference conditioning. One character image and up to three optional part references are passed through unchanged. Select up to 13 views: six head views, three full-body views, front/back clothing, paired hands and paired feet/footwear.
 
@@ -204,7 +204,7 @@ These are the previous node versions. Earlier Designer, Reference, Multi Referen
 
 ## Installation and updates
 
-[Download the v1.5.4 package](https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/releases/download/v1.5.4/H3-Character-Sheet-Designer-v1.5.4.zip). It includes the Designer and both workflow JSONs.
+[Download the v1.5.5 package](https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/releases/download/v1.5.5/H3-Character-Sheet-Designer-v1.5.5.zip). It includes the Designer and both workflow JSONs.
 
 ### New installation
 
@@ -218,9 +218,9 @@ cd ComfyUI/custom_nodes
 git clone https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer.git
 ```
 
-### Update to v1.5.4
+### Update to v1.5.5
 
-1. Save your open workflows and stop ComfyUI. Move the existing Designer folder outside `ComfyUI/custom_nodes` as a backup. Extract the v1.5.4 package to the original location so ComfyUI loads one copy of the Designer. For an existing Git clone on `main`, use `git pull --ff-only` in that clone.
+1. Save your open workflows and stop ComfyUI. Move the existing Designer folder outside `ComfyUI/custom_nodes` as a backup. Extract the v1.5.5 package to the original location so ComfyUI loads one copy of the Designer. For an existing Git clone on `main`, use `git pull --ff-only` in that clone.
 2. Restart the ComfyUI installation you updated and reload the browser. Open the matching workflow from `workflows`. In either current Designer, look for **Expressions** beside the output size. The displayed node titles retain the existing **v1.5.2** suffix.
 
 ### Install an older version
@@ -278,12 +278,12 @@ MiniMax H3 Image版とP-H3版の **Head · 6 views** は、Layout ImageのON／O
 
 ### 新規インストール
 
-1. ComfyUIを停止し、[v1.5.4の本体ZIP](https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/releases/download/v1.5.4/H3-Character-Sheet-Designer-v1.5.4.zip)を展開します。`ComfyUI/custom_nodes/H3-Character-Sheet-Designer/__init__.py` となるように配置してください。
+1. ComfyUIを停止し、[v1.5.5の本体ZIP](https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/releases/download/v1.5.5/H3-Character-Sheet-Designer-v1.5.5.zip)を展開します。`ComfyUI/custom_nodes/H3-Character-Sheet-Designer/__init__.py` となるように配置してください。
 2. ComfyUIを起動してブラウザを再読み込みし、同梱の `workflows` から使うJSONを開きます。ワークフロー内のModel Linksにあるモデルを導入し、各ローダーで選択します。MiniMax H3 Image版にはComfyUI 0.45.0以上が必要です。
 
-### v1.5.4へ更新
+### v1.5.5へ更新
 
-1. 開いているワークフローを保存し、ComfyUIを停止します。既存のDesignerフォルダーを `custom_nodes` の外へバックアップし、同じ場所にv1.5.4の本体を展開します。Gitで導入している場合は、そのクローンの `main` で `git pull --ff-only` を実行できます。
+1. 開いているワークフローを保存し、ComfyUIを停止します。既存のDesignerフォルダーを `custom_nodes` の外へバックアップし、同じ場所にv1.5.5の本体を展開します。Gitで導入している場合は、そのクローンの `main` で `git pull --ff-only` を実行できます。
 2. 更新したComfyUIを起動し直し、ブラウザを再読み込みします。どちらかの同梱JSONを開き、出力サイズの横に **表情集** があることを確認します。既存のノード名に付く **v1.5.2** 表示は維持しています。
 
 ### 旧バージョンの入手とインストール
