@@ -38,7 +38,18 @@ class Reference13Tests(unittest.TestCase):
                     raw = json.dumps(old)
                     before = compile_reference_state(raw)
                     after = compile_reference13_state(raw)
-                    self.assertEqual(after['semantic_layout'], before['layout'])
+                    old_layout, new_layout = before['layout'], after['semantic_layout']
+                    self.assertEqual(new_layout['canvas'], old_layout['canvas'])
+                    self.assertEqual(new_layout['feet_y'], old_layout['feet_y'])
+                    self.assertEqual([(p['id'], p['rect']) for p in new_layout['panels']],
+                                     [(p['id'], p['rect']) for p in old_layout['panels']])
+                    for old_panel, new_panel in zip(old_layout['panels'], new_layout['panels']):
+                        if new_panel['id'] in ('face_left', 'body_left'):
+                            self.assertIn('screen-right-facing', new_panel['view'])
+                            self.assertIn('RIGHT edge', new_panel['content'])
+                            self.assertNotIn('anatomical left', new_panel['content'])
+                        else:
+                            self.assertEqual(new_panel, old_panel)
                     v3 = self.state(views=views, size=old['size'])
                     self.assertEqual(compile_reference13_state(json.dumps(v3))['prompt'], after['prompt'])
                     for view in views:

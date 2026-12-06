@@ -30,9 +30,9 @@ STYLE_PROMPTS = {
 
 VIEW_INSTRUCTIONS = {
     "face_front": "One front-facing bust, complete hair and head through the chest. Face and chest point directly toward the camera; both eyes are visible. Crop at the chest; no waist, legs or feet in this panel.",
-    "face_left": "One strict anatomical left-profile bust, complete hair and head through the chest. The nose points to the RIGHT of the sheet and only the nearer eye is visible. Crop at the chest; no waist, legs or feet in this panel.",
+    "face_left": "One strict profile bust, complete hair and head through the chest. The nose points to the RIGHT of the sheet and only the nearer eye is visible. Crop at the chest; no waist, legs or feet in this panel.",
     "body_front": "One full-body front view, with face and torso directly toward the camera. Show the complete head and both feet or footwear in a neutral standing pose.",
-    "body_left": "One full-body anatomical left-profile view. Nose, chest and toes point to the RIGHT of the sheet. Show the complete head and feet or footwear in a neutral standing pose.",
+    "body_left": "One full-body profile view. Nose, chest and toes point to the RIGHT of the sheet. Show the complete head and feet or footwear in a neutral standing pose.",
     "body_back": "One full-body direct rear view, with face and chest facing away from the camera. Show the complete head and feet or footwear in a neutral standing pose.",
     "hands": "One isolated detail of both complete hands, cropped at the wrists. Preserve the reference gloves or bare hands unless a hand directive changes them. No head, torso or full figure in this panel.",
     "feet": "One isolated detail of both complete feet or footwear, cropped above the ankles or visible boot shafts. Preserve the reference shoes or bare feet unless a footwear directive changes them. No head, torso or full figure in this panel.",

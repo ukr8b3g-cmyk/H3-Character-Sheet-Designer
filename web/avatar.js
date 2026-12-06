@@ -105,7 +105,7 @@ function bodyBack(id) {
     <path d="M69 29C69 23 73 18 80 18" fill="none" stroke="url(#${id}-edge)" stroke-width=".75" opacity=".4"/>`;
 }
 
-/** Camera sees the subject's anatomical LEFT; the nose points image-right. */
+/** The nose points image-right. */
 function bodyLeft(id) {
   return `<ellipse cx="81" cy="246" rx="34" ry="6" fill="url(#${id}-shadow)"/>
     <path d="M77 127L94 126C98 144 93 164 89 184L88 220L79 222L77 188L74 156Z" fill="#7895a2" stroke="#526e7d" stroke-width=".7"/>
@@ -135,7 +135,7 @@ function faceFront(id) {
     <g transform="translate(80 30) scale(1.82)">${headFront(id)}</g>`;
 }
 
-/** Same anatomical-left fallback, cropped to a head-and-chest portrait. */
+/** Same right-facing fallback, cropped to a head-and-chest portrait. */
 function faceLeft(id) {
   return `<svg x="0" y="0" width="160" height="260" viewBox="50 8 65 105" preserveAspectRatio="xMidYMid meet" overflow="hidden">${bodyLeft(id)}</svg>`;
 }

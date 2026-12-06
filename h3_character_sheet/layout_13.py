@@ -9,7 +9,14 @@ from .view_catalog_13 import BODY_IDS, CLOTHING_IDS, LEGACY_VIEW_IDS, PORTRAIT_I
 def compute_semantic_layout(state, *, max_resolution=DEFAULT_MAX_RESOLUTION, separate_details=False):
     views, size = state['views'], state['size']
     if not separate_details and set(views).issubset(LEGACY_VIEW_IDS):
-        return compute_layout(legacy_state(state), max_resolution=max_resolution)
+        layout = compute_layout(legacy_state(state), max_resolution=max_resolution)
+        for panel in layout['panels']:
+            if panel['id'] in ('face_left', 'body_left'):
+                # Reuse the legacy geometry with the Reference13 screen direction.
+                panel['view'], instruction = VIEW_DETAILS[panel['id']]
+                _, separator, part_directives = panel['content'].partition('\n')
+                panel['content'] = instruction + separator + part_directives
+        return layout
     h = Fraction(size['body_height'])
     margin, gap, body_w, aux_w = h / 14, h / 25, 2 * h / 5, h / 2
     portraits = [view for view in PORTRAIT_IDS if view in views]
